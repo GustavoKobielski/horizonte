@@ -1329,7 +1329,8 @@ const memo=(c,k,f)=>{let p=c.get(k);if(!p){p=c.set(k,f());p.catch(()=>c.del(k))}
 const dems=LRU(70),sats=LRU(48),vecs=LRU(36),miss=new Map();
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const hsh=(x,y)=>{let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
-async function bmp(u,o){const r=await fetch(u,{signal:AbortSignal.timeout(20000)});if(!r.ok||r.status===204)throw Object.assign(Error('http '+r.status),{http:r.status});const b=await r.blob();if(b.size<60)throw Object.assign(Error('vazio'),{http:204});return createImageBitmap(b,o)}
+let AC=new AbortController();const sig=ms=>AbortSignal.any?AbortSignal.any([AC.signal,AbortSignal.timeout(ms)]):AbortSignal.timeout(ms);
+async function bmp(u,o){const r=await fetch(u,{signal:sig(20000)});if(!r.ok||r.status===204)throw Object.assign(Error('http '+r.status),{http:r.status});const b=await r.blob();if(b.size<60)throw Object.assign(Error('vazio'),{http:204});return createImageBitmap(b,o)}
 const IMG=(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/${z}/${y}/${x}.jpg`;
 const DEM=(z,x,y)=>`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
 const dem=(z,x,y)=>memo(dems,z+'/'+x+'/'+y,async()=>{if(W.pack&&(W.offline||(z===14&&in14(x,y))||(z===13&&in14(x*2,y*2)&&in14(x*2+1,y*2+1))))return pdem(z,x,y);const b=await bmp(DEM(z,x,y),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=cvs(256);c.drawImage(b,0,0);b.close();const d=c.getImageData(0,0,256,256).data,h=new Float32Array(65536);for(let i=0;i<65536;i++)h[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;return h});
@@ -1502,7 +1503,7 @@ async function names({x,y}){if(W.pack&&W.offline)return{d:{nm:[]},x:[]};const V=
   for(const f of V.mountain_peak||[])if(f.p.name)nm.push([f.p.name,f.g[0][0]*s+x0,f.g[0][1]*s+z0,'p',f.p.ele||0]);
   return{d:{nm:nm.filter(n=>n[0])},x:[]}}
 onmessage=async({data:m})=>{if(m.t==='file'){const w=wait.get(m.f);wait.delete(m.f);if(w)m.b?w[0](m.b):w[1](Error('sem '+m.f));return}
-  if(m.t==='world'){W=m;dems.clear();sats.clear();vecs.clear();miss.clear();return}
+  if(m.t==='world'){if(!W||W.gen!==m.gen){AC.abort();AC=new AbortController()}W=m;dems.clear();sats.clear();vecs.clear();miss.clear();return}
   const g=W.gen,t0=performance.now();try{const r=await(m.t==='tile'?tile(m):m.t==='objs'?objs(m):names(m));postMessage({id:m.id,g,ok:1,ms:performance.now()-t0,...r.d},r.x)}catch(e){postMessage({id:m.id,g,ok:0,absent:!!e.absent,http:e.http||0,e:String(e&&e.stack||e).slice(0,200)})}};
 
 </script>
@@ -2834,7 +2835,7 @@ let cur=null,loadId=0;const race=(p,ms)=>Promise.race([p,new Promise((_,r)=>setT
 const testImg=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(9000)});if(!r.ok)throw 0;(await createImageBitmap(await r.blob())).close()};
 async function load(id){
   const my=++loadId,a=AP.get(id),r=a.rw[0],nm=a.city||a.name;cur=a;loadingW=paused=true;note('Carregando '+nm+'…',0);if(mode==='fly')toast('Carregando '+nm+'…',40);endMission();c3Stop();guia=null;guiaShow();
-  world.gen++;for(const t of[...tiles.values()])drop(t);for(const o of objs.values())dropObj(o);objs.clear();objQ=0;loading=0;queue.length=ready.length=0;jobs.clear();vis=[];lastT=null;noHi.clear();world.src.clear();
+  world.gen++;for(const t of[...tiles.values()])drop(t);for(const o of objs.values())dropObj(o);objs.clear();objQ=0;loading=hiN=0;queue.length=ready.length=0;jobs.clear();vis=[];lastT=null;noHi.clear();world.src.clear();
   const la=(r.la+r.la2)/2,lo=(r.lo+r.lo2)/2;[world.mx0,world.my0]=merc(la,lo);world.S=40075016.686*Math.cos(la*PI/180);
   if(!world.checked){const n=1024,base=new URL('rio/',location.href).href;world.offline=world.fake=false;
     const pk=fetch(base+'b.json').then(r=>r.ok&&r.json()).then(j=>j&&j['6226_9264']?base:null).catch(()=>null);
@@ -2965,6 +2966,8 @@ for(const d of L){const t0=performance.now();try{const pr=S.pick(d[1]);await Pro
  log([d[1],d[2],((t1-t0)/1000).toFixed(1)+'s',S.world.fake?'FICTICIO':'real','blocos '+v.length,'zmax '+Math.max(...z),'falhas '+bad,[...S.world.src].join('+')||'-','pistas '+S.world.rw.length,'pred '+(bl/1000|0)+'k',c3].join(' | '))}catch(e){log(d[1]+' ERRO '+e.message)}}
 window.__fim=1;log('erros: '+(window.__E||'-')+' / '+(window.__E2||'-'));
 </script></body>
+</html>
+
 </html>
 
 </html>
