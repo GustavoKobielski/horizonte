@@ -1,0 +1,7 @@
+Cessna 172P (modelo 3D, texturas e sons)
+Projeto c172p do FlightGear: https://github.com/c172p-team/c172p
+Licença: GNU GPL versão 2 (texto em LICENSE.txt)
+
+Os arquivos desta pasta foram convertidos do projeto original para funcionar no navegador:
+malha juntada em um arquivo só, texturas reunidas em uma imagem e sons cortados.
+O arquivo original e editável está no endereço acima.
