@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf-8><title>t</title><body style="margin:6px;font:11px monospace"><pre id=o></pre><div id=im></div><script>
+const R=20037508.342789244,o=document.getElementById('o'),L=s=>o.textContent+=s+'\n';
+const T=(la,lo,z)=>{const n=2**z,x=Math.floor((lo+180)/360*n),y=Math.floor((1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*n),s=2*R/n;return{x,y,z,b:[-R+x*s,R-(y+1)*s,-R+(x+1)*s,R-y*s].map(v=>v.toFixed(2)).join(',')}};
+const W=(u,l,v='1.1.1')=>u+(u.includes('?')?'&':'?')+'SERVICE=WMS&VERSION='+v+'&REQUEST=GetMap&LAYERS='+l+'&STYLES=&FORMAT=image/jpeg&'+(v==='1.1.1'?'SRS':'CRS')+'=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}';
+const X='bboxSR=3857&imageSR=3857&size=256,256&format=jpg&f=image&bbox={b}';
+const C=[
+['curitiba ortho',-25.43,-49.27,17,'https://geocuritiba.ippuc.org.br/server/rest/services/GeoCuritiba/Ortofotos2019_RGBN/ImageServer/exportImage?bandIds=0,1,2&'+X],
+['curitiba lista',0,0,0,'https://geocuritiba.ippuc.org.br/server/rest/services/GeoCuritiba?f=json'],
+['bh caps',0,0,0,'https://bhmap.pbh.gov.br/v2/api/idebhgeo/wms?service=WMS&request=GetCapabilities','ortof'],
+['df caps',0,0,0,'https://ortofoto.mapa.codeplan.df.gov.br/service?service=WMS&request=GetCapabilities','Name'],
+['df ide',0,0,0,'https://www.geoservicos.ide.df.gov.br/arcgis/rest/services/Imagens?f=json'],
+['df seduh',0,0,0,'https://www.geoservicos.ide.df.gov.br/arcgis/rest/services?f=json'],
+['hk',22.28,114.16,17,'https://mapapi.geodata.gov.hk/gs/api/v1.0.0/xyz/imagery/WGS84/{z}/{x}/{y}.png'],
+['pdok',52.09,5.12,17,'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg'],
+['recife',0,0,0,'https://esigportal2.recife.pe.gov.br/arcgis/rest/services?f=json'],
+['poa',0,0,0,'https://geomatica.procempa.com.br/arcgis/rest/services?f=json'],
+['es geobases',0,0,0,'https://ide.geobases.es.gov.br/geoserver/ows?service=WMS&request=GetCapabilities','rto'],
+['floripa',0,0,0,'https://geoportal.pmf.sc.gov.br/server/rest/services?f=json'],
+['fortaleza',0,0,0,'https://mapas.fortaleza.ce.gov.br/geoserver/ows?service=WMS&request=GetCapabilities','rto'],
+['salvador',0,0,0,'https://mapeamento.salvador.ba.gov.br/server/rest/services?f=json'],
+['capetown',0,0,0,'https://citymaps.capetown.gov.za/agsext/rest/services?f=json'],
+['madeira',0,0,0,'https://cartografia.dgterritorio.gov.pt/wms/ortos2018?service=WMS&request=GetCapabilities','Name'],
+['santa catarina',0,0,0,'https://geoserver.ciasc.sc.gov.br/geoserver/ows?service=WMS&request=GetCapabilities','rto'],
+['baires',0,0,0,'https://servicios.usig.buenosaires.gob.ar/mapcache/tms/1.0.0/fotografias_aereas_2021_caba_3857@GoogleMapsCompatible/16/22124/26005.jpg'],
+].concat(window.XT||[]);
+(async()=>{const f=new URLSearchParams(location.search).get('u');const Q=f?JSON.parse(atob(f)):C;await Promise.all(Q.map(async([n,la,lo,z,u,k])=>{const t=z?T(la,lo,z):{};const U=u.replace('{z}',t.z).replace('{x}',t.x).replace('{y}',t.y).replace('{b}',t.b);const t0=performance.now();try{const r=await fetch(U,{signal:AbortSignal.timeout(25000)});const ty=r.headers.get('content-type')||'';if(/image/.test(ty)){const b=await r.blob();const i=new Image();i.src=URL.createObjectURL(b);i.title=n;i.width=150;const d=document.createElement('span');d.append(n,i);im.append(d);L(n+' | '+r.status+' | '+ty+' | '+b.size+' | '+(performance.now()-t0|0)+'ms')}else{let x=await r.text();if(k){const m=[...x.matchAll(/<Name>([^<]+)<\/Name>/g)].map(q=>q[1]).filter(q=>k==='Name'||q.toLowerCase().includes(k.toLowerCase()));x=m.slice(0,60).join(' , ')}else x=x.replace(/\s+/g,' ').slice(0,1500);L(n+' | '+r.status+' | '+ty+' | '+x)}}catch(e){L(n+' | FALHOU '+e.name+' '+e.message)}}));L('FIM')})()
+</script>
