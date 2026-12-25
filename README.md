@@ -13,6 +13,7 @@ No Quest, abra o link no Navegador do óculos e toque em **Entrar em VR**.
 - Cidades em 3D: Cidade de Helsinque (CC BY 4.0), Eurométropole de Strasbourg, CRAIG (Clermont-Ferrand e Saint-Étienne), Município de Utrecht, Klimadatastyrelsen (Aarhus), Geofox (Angkor), Project PLATEAU / MLIT Japão (CC BY 4.0), swisstopo. Leitor: [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS), Apache 2.0.
 - Rio de Janeiro embutido: fotos aéreas da Prefeitura do Rio/IPP (CC BY 4.0), relevo Mapzen, prédios e ruas © colaboradores do OpenStreetMap (ODbL).
 - Imagens do mundo: EOxCloudless (contains modified Copernicus Sentinel data 2024), uso não comercial, e serviços oficiais listados dentro do jogo.
+- Fotos aéreas: Prefeitura do Rio/IPP, Prefeitura de São Paulo/GeoSampa, Prefeitura de Belo Horizonte/BHMap, IEMA e GEOBASES (Espírito Santo), Cidade de Nova York, USGS, swisstopo, basemap.at, IGN-F, PNOA/scne.es, Direção-Geral do Território (Portugal), PDOK (Holanda), GSI (Japão), Spatial Services NSW e VersaTiles.
 - Pistas: OurAirports. Clima: Open-Meteo. Fontes: Barlow (OFL). 3D: three.js (MIT). Triangulação: earcut (ISC).
 
 Textos das licenças em `licencas/`. Sem ligação com os fabricantes dos aviões.
