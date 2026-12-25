@@ -1562,6 +1562,11 @@ const DEST=[
 [2,'KSMO','Los Angeles','Santa Monica',0,[['Píer de Santa Monica',34.0083,-118.4987],['Letreiro de Hollywood',34.1341,-118.3215]]],
 [2,'LFPB','Paris','Le Bourget, 20 cm',0,[['Louvre',48.8606,2.3376],['Torre Eiffel',48.8584,2.2945],['Arco do Triunfo',48.8738,2.2950]]],
 [2,'EGLC','Londres','City',0,[['Tower Bridge',51.5055,-.0754],['Big Ben',51.5007,-.1246]]],
+[2,'EDDB','Berlim','Foto aérea nítida',0,[['Portão de Brandemburgo',52.5163,13.3777],['Torre de TV',52.5208,13.4094],['Tempelhof',52.4730,13.4010]]],
+[2,'LKPR','Praga','Foto aérea nítida',0,[['Ponte Carlos',50.0865,14.4114],['Castelo de Praga',50.0909,14.4005]]],
+[2,'LOWW','Viena','Foto aérea nítida',0,[['Ópera de Viena',48.2030,16.3690],['Palácio de Schönbrunn',48.1848,16.3122],['Prater',48.2166,16.3960]]],
+[2,'EHAM','Amsterdã','Foto aérea nítida',0,[['Praça Dam',52.3731,4.8926],['Rijksmuseum',52.3600,4.8852]]],
+[2,'EKCH','Copenhague','Foto aérea nítida',0,[['Nyhavn',55.6797,12.5909],['Tivoli',55.6737,12.5681],['Ponte de Øresund',55.5750,12.8200]]],
 [2,'LEBL','Barcelona','El Prat',0,[['Camp Nou',41.3809,2.1228],['Sagrada Família',41.4036,2.1744]]],
 [2,'LPPT','Lisboa','Foto de 25 cm',0,[['Ponte 25 de Abril',38.6893,-9.1770],['Torre de Belém',38.6916,-9.2160]]],
 [2,'LIRA','Roma','Ciampino',0,[['Coliseu',41.8902,12.4922],['Vaticano',41.9022,12.4539]]],
@@ -1611,6 +1616,7 @@ const PROV=[
 {id:'bh',z:17,box:[[-44.07,-20.06,-43.85,-19.77]],a:'Prefeitura de Belo Horizonte / BHMap',u:'https://bhmap.pbh.gov.br/v2/api/idebhgeo/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ORTOFOTO_2015&STYLES=&FORMAT=image/jpeg&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}'},
 {id:'es_br',z:17,box:[[-41.9,-21.3,-39.6,-17.9]],a:'IEMA e GEOBASES, Espírito Santo',u:'https://ide.geobases.es.gov.br/geoserver/ows?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=geonode:iema_ortofotomosaico_es_025m_2012-2015&STYLES=&FORMAT=image/jpeg&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}'},
 {id:'nyc',z:17,box:[[-74.27,40.49,-73.69,40.93]],a:'Cidade de Nova York',u:'https://tiles.arcgis.com/tiles/yG5s3afENB5iO9fj/arcgis/rest/services/NYC_Orthos_2022/MapServer/tile/{z}/{y}/{x}'},
+{id:'eupt',z:16,box:[[-9.55,36.95,-6.95,42.16]],a:'VersaTiles e DGT Portugal',u:'https://tiles.versatiles.org/tiles/satellite/{z}/{x}/{y}'},
 {id:'pt',z:17,box:[[-9.55,36.95,-6.95,42.16]],a:'Direção-Geral do Território, Portugal (CC BY 4.0)',u:'https://cartografia.dgterritorio.gov.pt/wms/ortos2018?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Ortos2018-RGB&STYLES=&FORMAT=image/jpeg&SRS=EPSG:3857&WIDTH=256&HEIGHT=256&BBOX={b}'},
 {id:'nl',z:17,box:[[3.3,50.75,7.25,53.55]],a:'PDOK, Holanda (CC BY 4.0)',u:'https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_orthoHR/EPSG:3857/{z}/{x}/{y}.jpeg'},
 {id:'us',z:16,box:[[-125,24.3,-66.9,49.4],[-160.6,18.8,-154.7,22.4]],a:'USGS',u:'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'},
@@ -1620,7 +1626,7 @@ const PROV=[
 {id:'es',z:17,box:[[-9.4,35.9,4.4,43.9],[-18.3,27.5,-13.3,29.5]],a:'PNOA, CC BY 4.0 scne.es',u:'https://www.ign.es/wmts/pnoa-ma?service=WMTS&request=GetTile&version=1.0.0&layer=OI.OrthoimageCoverage&style=default&tilematrixset=GoogleMapsCompatible&format=image/jpeg&tilematrix={z}&tilerow={y}&tilecol={x}'},
 {id:'jp',z:17,box:[[122,24,146,46]],a:'GSI Japão',u:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg'},
 {id:'au',z:17,box:[[140.9,-37.6,153.7,-28.1]],a:'© Estado de NSW, Spatial Services',u:'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}'},
-{id:'eu',z:16,box:[[-10,36,30,71]],a:'VersaTiles e institutos nacionais',u:'https://tiles.versatiles.org/tiles/satellite/{z}/{x}/{y}'},
+{id:'eu',z:16,box:[[5.8,47.2,15.1,57.9],[12,48.5,18.9,51.1],[2.5,49.4,6.5,51.6]],a:'VersaTiles e institutos nacionais',u:'https://tiles.versatiles.org/tiles/satellite/{z}/{x}/{y}'},
 ];
 // m massa, S asa, b envergadura, vs escala de velocidade, pw potência, T0 tração, jet, cd0, ar arrasto induzido, ail rolagem, vc cruzeiro (m/s), rot rotação (nós), km fim da escala
 const PLANES={
@@ -1758,11 +1764,11 @@ gl_FragColor=vec4(haze(c,v),1.);}`;
 const tiles=new Map(),queue=[],noHi=new Map();let loading=0,frameNo=0,vis=[],lastT=null;
 function want(z,x,y,pri){const k=z+'/'+x+'/'+y;let t=tiles.get(k);if(!t){t={z,x,y,k,st:0,try:0,gen:world.gen};tiles.set(k,t)}
   t.used=frameNo;t.pri=pri;if(t.st===0&&!t.q&&performance.now()>(t.wait||0)){t.q=true;queue.push(t)}return t}
-function pump(){if(!queue.length)return;queue.sort((a,b)=>b.pri-a.pri);const max=world.fake?3:world.offline?6:14;
-  while(loading<max&&queue.length){const t=queue.pop();t.q=false;if(t.gen!==world.gen||t.used<frameNo-60)continue;t.st=1;loading++;
-    post('tile',{z:t.z,x:t.x,y:t.y},t.z>=12?(t.x>>(t.z-12))+(t.y>>(t.z-12)):t.x+t.y,d=>{loading--;if(!d||t.gen!==world.gen||tiles.get(t.k)!==t)return;
+let hiN=0;function pump(){if(!queue.length)return;queue.sort((a,b)=>b.pri-a.pri);const max=world.fake?3:world.offline?6:14,hm=loadingW?4:10; // foto nítida nunca ocupa todas as conexões: o básico abre primeiro
+  const back=[];while(loading<max&&queue.length){const t=queue.pop();if(t.z>14&&hiN>=hm&&!world.offline){back.push(t);continue}t.q=false;if(t.gen!==world.gen||t.used<frameNo-60)continue;t.st=1;loading++;if(t.z>14)hiN++;
+    post('tile',{z:t.z,x:t.x,y:t.y},t.z>=12?(t.x>>(t.z-12))+(t.y>>(t.z-12)):t.x+t.y,d=>{loading--;if(t.z>14)hiN--;if(!d||t.gen!==world.gen||tiles.get(t.k)!==t)return;
       if(!d.ok){t.st=0;t.try++;t.wait=performance.now()+1200*2**Math.min(t.try,5);if(d.absent&&t.z>14){const q=t.z-15,k=(t.x>>(q+1))+'/'+(t.y>>(q+1)),e=noHi.get(k)||{n:0};e.n++;e.until=performance.now()+20000*4**Math.min(e.n,4);noHi.set(k,e)}return}
-      mount(t,d)})}}
+      mount(t,d)})}queue.push(...back)}
 function mount(t,d){if(d.x0>world.S/2)d.x0-=world.S;else if(d.x0<-world.S/2)d.x0+=world.S;Object.assign(t,{s:d.s,x0:d.x0,z0:d.z0,N:d.N,H:d.H,W:d.A,lo:d.lo,hi:d.hi,img:d.img});if(d.src)world.src.add(d.src);
   const g=new T.BufferGeometry(),G=gridA[d.N];g.setAttribute('position',new T.BufferAttribute(d.P,3));g.setAttribute('normal',new T.BufferAttribute(d.Q,4,true));g.setAttribute('water',new T.BufferAttribute(d.A,1,true));g.setAttribute('uv',G.uv);g.setIndex(G.ix);
   g.boundingSphere=new T.Sphere(new V3(d.s/2,(d.lo+d.hi)/2,d.s/2),Math.hypot(d.s*.71,(d.hi-d.lo)/2+d.sk));
@@ -2607,8 +2613,9 @@ vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vec4 m=viewMatrix*w;vV=m.xyz;gl_Po
 function c3Mat(M,kind){const t=M.map||null,m=mat({vertexShader:c3VS,fragmentShader:c3FS,side:T.DoubleSide,uniforms:{map:{value:t},hasT:{value:t?1:0},kind:{value:kind},col:{value:(M.color||new T.Color(1,1,1)).clone()}}});m.vertexColors=!!M.vertexColors&&!t;if(!t){const c=m.uniforms.col.value;if(c.r>.95&&c.g>.95&&c.b>.95)c.setRGB(.80,.77,.71)}if(t){t.anisotropy=mobile||vrMaybe?2:4;t.colorSpace=T.NoColorSpace;t.needsUpdate=true}m.map_=t;return m}
 async function c3Start(){c3Stop();const d=K3.def=c3Def();if(!d||$('d3').value==='0')return;const g=world.gen;try{K3.lib=K3.lib||await import(new URL('libs/tiles.js',location.href).href)}catch(e){K3.err='leitor';return}if(g!==world.gen)return;const Lb=K3.lib;
   if(!K3.dr){K3.dr=new Lb.DRACOLoader();K3.dr.setDecoderPath(new URL('libs/',location.href).href);K3.dr.setWorkerLimit(2)}K3.on=true;K3.g.visible=true;K3.ok=0;K3.h=-1e9;K3.fd=1e9;
-  const vr=mobile||vrMaybe,U3=window.__c3test?[window.__c3test]:d.u,mb=(vr?[190,300]:[420,640]).map(v=>v*1048576/U3.length);
+  const vr=mobile||vrMaybe,U3=window.__c3test?[window.__c3test]:d.u,mb=(vr?[190,300]:[420,640]).map(v=>v*1048576);K3.n=0;
   for(const u of U3){const t=new Lb.TilesRenderer(u);t.registerPlugin(new Lb.GLTFExtensionsPlugin({rtc:true,metadata:false,dracoLoader:K3.dr,autoDispose:false}));t.registerPlugin(new Lb.UnloadTilesPlugin({delay:4000}));
+    if(K3.L[0]){const o=K3.L[0];t.lruCache=o.lruCache;t.downloadQueue=o.downloadQueue;t.parseQueue=o.parseQueue;if(o.processNodeQueue)t.processNodeQueue=o.processNodeQueue}
     t.errorTarget=(d.t==='m'?1:.8)*({leve:34,media:22,alta:13}[$('ql').value]);t.downloadQueue.maxJobsPerOrigin=vr?8:14;t.parseQueue.maxJobs=vr?1:3;t.lruCache.minBytesSize=mb[0];t.lruCache.maxBytesSize=mb[1];t.lruCache.minSize=120;t.lruCache.maxSize=900;t.displayActiveTiles=false;t.autoDisableRendererCulling=true;t.fetchOptions={mode:'cors'};
     t.addEventListener('load-model',e=>{K3.n++;K3.ok=1;e.scene.traverse(o=>{if(o.isMesh){const o0=o.material;o.material=Array.isArray(o0)?o0.map(m=>c3Mat(m,d.t==='m'?0:1)):c3Mat(o0,d.t==='m'?0:1);o.raycast_=1;(Array.isArray(o0)?o0:[o0]).forEach(m=>{const q=m.map;m.map=null;m.dispose();m.map=q})}})});
     t.addEventListener('dispose-model',e=>{K3.n--;e.scene.traverse(o=>{if(o.isMesh)for(const m of Array.isArray(o.material)?o.material:[o.material]){m.map_?.dispose?.();m.map_?.source?.data?.close?.();m.dispose()}})});
@@ -2958,6 +2965,8 @@ for(const d of L){const t0=performance.now();try{const pr=S.pick(d[1]);await Pro
  log([d[1],d[2],((t1-t0)/1000).toFixed(1)+'s',S.world.fake?'FICTICIO':'real','blocos '+v.length,'zmax '+Math.max(...z),'falhas '+bad,[...S.world.src].join('+')||'-','pistas '+S.world.rw.length,'pred '+(bl/1000|0)+'k',c3].join(' | '))}catch(e){log(d[1]+' ERRO '+e.message)}}
 window.__fim=1;log('erros: '+(window.__E||'-')+' / '+(window.__E2||'-'));
 </script></body>
+</html>
+
 </html>
 
 </html>
