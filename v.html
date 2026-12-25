@@ -128,7 +128,7 @@ h1{font:600 26px/1 var(--cond);margin:0}
   <h3>No computador</h3><dl><dt>Setas ou WASD</dt><dd>manche</dd><dt>Shift e Ctrl</dt><dd>mais e menos potência</dd><dt>Q e E</dt><dd>leme</dd><dt>Espaço</dt><dd>freio</dd><dt>F, G, C, P</dt><dd>flap, trem, câmera, piloto automático</dd><dt>M, T, X, I</dt><dd>mapa, torre, tempo mais rápido, partida</dd><dt>N e J</dt><dd>decolar ou pousar sozinho, mostrar o caminho do pouso</dd></dl>
   <h3>Seu diário</h3><p id="log"></p>
   <h3>Créditos</h3>
-  <p id="credit">Imagens: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), uso não comercial. Fotos aéreas: Prefeitura do Rio/IPP (CC BY 4.0), Prefeitura de São Paulo/GeoSampa (CC BY-SA 4.0), USGS, swisstopo, basemap.at, IGN-F, PNOA scne.es, GSI Japão, Estado de NSW, <a href="https://versatiles.org/sources/">VersaTiles</a>. Cidades em 3D: Cidade de Helsinque (CC BY 4.0), Eurométropole de Strasbourg, <a href="https://www.craig.fr">CRAIG</a>, Município de Utrecht, Klimadatastyrelsen, Geofox, <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> (MLIT, CC BY 4.0) e swisstopo, com o leitor <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS">3DTilesRendererJS</a> (Apache 2.0). Prédios e nomes: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>. Relevo: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen e fontes</a>. Pistas: <a href="https://ourairports.com">OurAirports</a>. Cirrus, A350, C-17, An-225 e luvas: <a href="https://github.com/felixpy/tailfin">tailfin</a>, de Felix Yang (MIT). Cessna 172: <a href="https://github.com/c172p-team/c172p">projeto c172p do FlightGear</a> (GNU GPL v2). Clima: <a href="https://open-meteo.com/">Open-Meteo.com</a>. As pinturas são inventadas; o jogo não tem ligação com os fabricantes.</p></div>
+  <p id="credit">Imagens: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), uso não comercial. Fotos aéreas: Prefeitura do Rio/IPP (CC BY 4.0), Prefeitura de São Paulo/GeoSampa (CC BY-SA 4.0), USGS, swisstopo, basemap.at, IGN-F, PNOA scne.es, GSI Japão, Estado de NSW, <a href="https://versatiles.org/sources/">VersaTiles</a>. Cidades em 3D: Cidade de Helsinque (CC BY 4.0), Eurométropole de Strasbourg, <a href="https://www.craig.fr">CRAIG</a>, Município de Utrecht, Klimadatastyrelsen, Geofox, <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> (MLIT, CC BY 4.0) e swisstopo, com o leitor <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS">3DTilesRendererJS</a> (Apache 2.0). Prédios e nomes: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>. Relevo: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> e <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>. Pistas: <a href="https://ourairports.com">OurAirports</a>. Cirrus, A350, C-17, An-225 e luvas: <a href="https://github.com/felixpy/tailfin">tailfin</a>, de Felix Yang (MIT). Cessna 172: <a href="https://github.com/c172p-team/c172p">projeto c172p do FlightGear</a> (GNU GPL v2). Clima: <a href="https://open-meteo.com/">Open-Meteo.com</a>. As pinturas são inventadas; o jogo não tem ligação com os fabricantes.</p></div>
 <div id="fade"></div>
 <script id="apdata" type="text/plain">
 AGGH|Honiara|Honiara|SB|-9.43174,160.04500,9,-9.42426,160.06400,4,45,06,24
@@ -1328,14 +1328,21 @@ let W=null;
 const cvs=(w,h=w)=>new OffscreenCanvas(w,h).getContext('2d',{willReadFrequently:true});
 const LRU=n=>{const m=new Map();return{get:k=>m.get(k),del:k=>m.delete(k),clear:()=>m.clear(),set(k,v){m.set(k,v);if(m.size>n)m.delete(m.keys().next().value);return v}}};
 const memo=(c,k,f)=>{let p=c.get(k);if(!p){p=c.set(k,f());p.catch(()=>c.del(k))}return p};
-const dems=LRU(70),sats=LRU(48),vecs=LRU(36),miss=new Map();
+const dems=LRU(26),old=LRU(40),sats=LRU(48),vecs=LRU(36),miss=new Map();
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sst=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const hsh=(x,y)=>{let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263);h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
 let AC=new AbortController();const sig=ms=>AbortSignal.any?AbortSignal.any([AC.signal,AbortSignal.timeout(ms)]):AbortSignal.timeout(ms);
 async function bmp(u,o){const r=await fetch(u,{signal:sig(20000)});if(!r.ok||r.status===204)throw Object.assign(Error('http '+r.status),{http:r.status});const b=await r.blob();if(b.size<60)throw Object.assign(Error('vazio'),{http:204});return createImageBitmap(b,o)}
 const IMG=(z,x,y)=>`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/${z}/${y}/${x}.jpg`;
 const DEM=(z,x,y)=>`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
-const dem=(z,x,y)=>memo(dems,z+'/'+x+'/'+y,async()=>{if(W.pack&&(W.offline||(z===14&&in14(x,y))||(z===13&&in14(x*2,y*2)&&in14(x*2+1,y*2+1))))return pdem(z,x,y);const b=await bmp(DEM(z,x,y),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=cvs(256);c.drawImage(b,0,0);b.close();const d=c.getImageData(0,0,256,256).data,h=new Float32Array(65536);for(let i=0;i<65536;i++)h[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;return h});
+const dem=(z,x,y)=>memo(old,z+'/'+x+'/'+y,async()=>{if(W.pack&&(W.offline||(z===14&&in14(x,y))||(z===13&&in14(x*2,y*2)&&in14(x*2+1,y*2+1))))return pdem(z,x,y);const b=await bmp(DEM(z,x,y),{colorSpaceConversion:'none',premultiplyAlpha:'none'}),c=cvs(256);c.drawImage(b,0,0);b.close();const d=c.getImageData(0,0,256,256).data,h=new Float32Array(65536);for(let i=0;i<65536;i++)h[i]=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;return h});
+/* relevo Mapterhorn: 512 pontos por bloco, até 1 m de detalhe onde o país publica; o antigo (Mapzen) e o pacote ficam de reserva */
+let mFail=0,mWhen=0;
+const mdem=(z,x,y)=>memo(dems,z+'/'+x+'/'+y,async()=>{const b=await bmp(`https://tiles.mapterhorn.com/${z}/${x}/${y}.webp`,{colorSpaceConversion:'none',premultiplyAlpha:'none'}),n=b.width,c=cvs(n);c.drawImage(b,0,0);b.close();const d=c.getImageData(0,0,n,n).data,h=new Float32Array(n*n);for(let i=0;i<h.length;i++){const v=d[i*4]*256+d[i*4+1]+d[i*4+2]/256-32768;h[i]=v<-460?0:v}return h});
+async function relief(z,x,y){ // melhor relevo disponível para um bloco: {D,n,q}
+  if(!W.offline&&(mFail<4||performance.now()-mWhen>30000))for(let q=z>=17?14:z>=15?13:Math.max(0,Math.min(z-2,12));q>=0;q--){const sh=z-q,c=q>12?'m'+q+'/'+(x>>(z-12))+'/'+(y>>(z-12)):'';if(c&&miss.has(c))continue;
+    try{const D=await mdem(q,x>>sh,y>>sh);mFail=0;return{D,n:Math.sqrt(D.length),q,m:1}}catch(e){if(e.http&&q>12){miss.set(c,1);continue}if(AC.signal.aborted)throw e;if(!e.http){mFail++;mWhen=performance.now()}break}}
+  const q=Math.max(0,Math.min(z-1,z>=16?14:13)),sh=z-q;return{D:await dem(q,x>>sh,y>>sh),n:256,q,m:0}}
 // pixels do satélite de um bloco z14 (reusados por prédios, árvores e harmonização de cor)
 const sat=(x,y)=>memo(sats,x+'/'+y,async()=>{if(W.offline)return(W.pack?await pimg(14,x,y,256):proc(14,x,y,256)).getImageData(0,0,256,256).data;const b=await bmp(IMG(14,x,y)),c=cvs(256);c.drawImage(b,0,0);b.close();return c.getImageData(0,0,256,256).data});
 
@@ -1401,11 +1408,12 @@ function proc(z,x,y,n){const g=cvs(n),im=g.createImageData(n,n),s=W.S/2**z,x0=(x
 function flat(x,z,h,near){for(const r of near){const dx=x-r.x,dz=z-r.z,al=dx*r.ux+dz*r.uz,ac=Math.abs(dx*r.uz-dz*r.ux),d=Math.hypot(Math.max(0,ac-90),Math.max(0,-al-70,al-r.L-70));if(d<200)h=lerp(h,lerp(r.e,r.e2,clamp(al/r.L,0,1)),1-sst(0,200,d))}return h}
 const nearRw=(x0,z0,s)=>W.rw.filter(r=>r.x1>x0-300&&r.x0<x0+s+300&&r.z1>z0-300&&r.z0<z0+s+300);
 async function field(z,x,y){ // devolve função de altura em coordenadas 0..1 do bloco
-  const s=W.S/2**z,x0=(x/2**z-W.mx0)*W.S,z0=(y/2**z-W.my0)*W.S,near=nearRw(x0,z0,s);let raw;
+  const s=W.S/2**z,x0=(x/2**z-W.mx0)*W.S,z0=(y/2**z-W.my0)*W.S,near=nearRw(x0,z0,s);let raw,src=0;
   if(W.offline&&!W.pack)raw=(u,v)=>procH(x0+u*s,z0+v*s);
-  else{const dz=Math.min(z-1,z>=16?14:13),sh=z-dz,k=2**sh,D=await dem(dz,x>>sh,y>>sh),ox=(x%k)*256/k,oy=(y%k)*256/k,w=256/k;
-    raw=(u,v)=>{const px=clamp(ox+u*w-.5,0,254.99),py=clamp(oy+v*w-.5,0,254.99),a=px|0,b=py|0,f=px-a,g=py-b,i=b*256+a;return(D[i]*(1-f)+D[i+1]*f)*(1-g)+(D[i+256]*(1-f)+D[i+257]*f)*g}}
-  return{s,x0,z0,near,raw,h:(u,v)=>{const h=Math.max(0,raw(u,v));return near.length?flat(x0+u*s,z0+v*s,h,near):h}}}
+  else{const{D,n,q,m}=await relief(z,x,y),k=2**(z-q),ox=(x%k)*n/k,oy=(y%k)*n/k,w=n/k,mx=n-1.01;src=m;
+    raw=(u,v)=>{const px=clamp(ox+u*w-.5,0,mx),py=clamp(oy+v*w-.5,0,mx),a=px|0,b=py|0,f=px-a,g=py-b,i=b*n+a;return(D[i]*(1-f)+D[i+1]*f)*(1-g)+(D[i+n]*(1-f)+D[i+n+1]*f)*g}}
+  const hh=src?r=>r<0?Math.min(0,r+.6):r:r=>Math.max(0,r); // o relevo novo não tem fundo do mar: abaixo de zero é terra baixa mesmo (Holanda)
+  return{s,x0,z0,near,raw,src,hh,h:(u,v)=>{const h=hh(raw(u,v));return near.length?flat(x0+u*s,z0+v*s,h,near):h}}}
 const has=(z,x,y)=>z<=14||(in14(x>>(z-14),y>>(z-14))&&(z<=16||(x>=99636>>(18-z)&&x<99644>>(18-z)&&y>=148212>>(18-z)&&y<148228>>(18-z))));
 const vecW=(z,x,y)=>memo(vecs,'w'+z+'/'+x+'/'+y,async()=>{const r=await fetch(W.ofm.replace('{z}',z).replace('{x}',x).replace('{y}',y),{signal:AbortSignal.timeout(9000)});if(!r.ok)return[];const v=mvt(await r.arrayBuffer(),new Set(['water']));return(v.water||[]).filter(f=>f.p.class!=='swimming_pool').map(f=>f.g)});
 const soon=(p,ms,d)=>Promise.race([p.catch(()=>d),new Promise(r=>setTimeout(r,ms,d))]);
@@ -1440,8 +1448,8 @@ async function tile({z,x,y}){
     fake?{cv:proc(z,x,y,z>12?160:96)}:z>14?hires(z,x,y):W.offline?pimg(z,x,y,256).then(cv=>({cv})):z===14?sat(x,y).then(d=>({im:new ImageData(new Uint8ClampedArray(d),256)})):bmp(IMG(z,x,y)).then(b=>{const cv=cvs(256);cv.drawImage(b,0,0);b.close();return{cv}}),
     z>=14&&!fake?soon(vec(14,vx,vy),pk?20000:3500,{}):{},!fake&&!pk&&W.ofm&&z>10&&z<14?soon(vecW(z,x,y),2600,null):null]);
   const s=F.s,st=s/N,H=new Float32Array(M*M),wt=new Uint8Array(M*M),wm=V.wm,k=2**Math.max(0,z-14);let lo=1e9,hi=-1e9;
-  for(let j=-1;j<=N+1;j++)for(let i=-1;i<=N+1;i++){const u=i/N,v=j/N,r=F.raw(u,v),e=(j+1)*M+i+1;let h=Math.max(0,r);if(F.near.length)h=flat(F.x0+u*s,F.z0+v*s,h,F.near);H[e]=h;let w=r<.4?1:0;
-    if(wm){const a=clamp(((x%k)+u)/k*256,0,255)|0,b=clamp(((y%k)+v)/k*256,0,255)|0;if(wm[b*256+a])w=2;else if(w&&h>.05)w=0}wt[e]=w;if(h<lo)lo=h;if(h>hi)hi=h}
+  for(let j=-1;j<=N+1;j++)for(let i=-1;i<=N+1;i++){const u=i/N,v=j/N,r=F.raw(u,v),e=(j+1)*M+i+1;let h=F.hh(r),w=(F.src?Math.abs(r)<.4:r<.4)?1:0;if(F.near.length)h=flat(F.x0+u*s,F.z0+v*s,h,F.near);H[e]=h;
+    if(wm){const a=clamp(((x%k)+u)/k*256,0,255)|0,b=clamp(((y%k)+v)/k*256,0,255)|0;if(wm[b*256+a]){w=2;if((r<-8&&r>-26)||(r<-31&&r>-380))H[e]=h=0}else w=0}wt[e]=w;if(h<lo)lo=h;if(h>hi)hi=h}
   const P=new Float32Array(G*G*3),Q=new Int8Array(G*G*4),A=new Uint8Array(G*G),sk=s*.035+2;
   for(let j=0;j<G;j++)for(let i=0;i<G;i++){const a=clamp(i,1,N+1),b=clamp(j,1,N+1),o=j*G+i,e=a!==i||b!==j,c=b*M+a;
     P[o*3]=(a-1)*st;P[o*3+1]=H[c]-(e?sk:0);P[o*3+2]=(b-1)*st;A[o]=wt[c]*127;const nx=H[c-1]-H[c+1],nz=H[c-M]-H[c+M],ny=2*st,l=Math.hypot(nx,ny,nz);Q[o*4]=nx/l*127;Q[o*4+1]=ny/l*127;Q[o*4+2]=nz/l*127}
@@ -1457,7 +1465,7 @@ async function tile({z,x,y}){
 const WALL=[[.80,.77,.72],[.74,.70,.64],[.86,.84,.80],[.66,.62,.58],[.78,.70,.60],[.70,.72,.74]];
 async function liveRoof(x,y){const S_=W.roof/4,c=cvs(W.roof);let ok=0;await Promise.all([...Array(16)].map(async(_,i)=>{const a=i&3,b=i>>2,h=await soon(hires(16,x*4+a,y*4+b),7000,null);if(h){ok++;S_===256?c.putImageData(h.im,a*256,b*256):c.drawImage(await createImageBitmap(h.im),a*S_,b*S_,S_,S_)}}));return ok>13?c.canvas.transferToImageBitmap():null}
 async function objs({x,y,vcap,tcap}){
-  const[F,V,S]=await Promise.all([field(14,x,y),vec(14,x,y).catch(()=>({})),sat(x,y)]);const s=F.s,sea=(u,v)=>V.wm?V.wm[(clamp(v*256,0,255)|0)*256+(clamp(u*256,0,255)|0)]:F.raw(u,v)<1;
+  const[F,V,S]=await Promise.all([field(14,x,y),vec(14,x,y).catch(()=>({})),sat(x,y)]);const s=F.s,sea=(u,v)=>V.wm?V.wm[(clamp(v*256,0,255)|0)*256+(clamp(u*256,0,255)|0)]:(F.src?Math.abs(F.raw(u,v))<.6:F.raw(u,v)<1);
   const px=(u,v)=>{const e=((clamp(v*256,0,255)|0)*256+(clamp(u*256,0,255)|0))*4;return[S[e],S[e+1],S[e+2]]},grade=v=>Math.min(1,Math.pow(v/255,.76)*1.12);
   const clear=(u,v,m)=>{const X=F.x0+u*s,Z=F.z0+v*s;return!F.near.some(r=>{const dx=X-r.x,dz=Z-r.z,al=dx*r.ux+dz*r.uz;return Math.abs(dx*r.uz-dz*r.ux)<m&&al>-m*3.4&&al<r.L+m*3.4})};
   const L=[];const occ=new Uint8Array(4096);
@@ -1467,7 +1475,7 @@ async function objs({x,y,vcap,tcap}){
   // onde o mapa não tem prédios desenhados mas a imagem mostra cidade
   const fake=W.offline&&!W.pack,inR=W.pack&&in14(x,y);const res=(V.landuse||[]).some(f=>/residential|commercial|industrial|retail/.test(f.p.class));let urb=0;
   if(!inR&&L.length<60&&(W.offline||res||!V.building)){const c=1/64;for(let j=0;j<64;j++)for(let i=0;i<64;i++){if(occ[j*64+i])continue;const q=hsh(x*64+i,y*64+j),u=(i+.2+q*.6)*c,v=(j+.2+hsh(i*7+x,j*13+y)*.6)*c,[r,g,b]=px(u,v),l=(r+g+b)/3;
-    if(sea(u,v)||q<.34||l<58||l>175||Math.max(r,g,b)-Math.min(r,g,b)>46||g>r*1.05||!clear(u,v,170))continue;const h=F.h(u,v);if(h<1.5||Math.abs(F.h(u+.012,v)-h)+Math.abs(F.h(u,v+.012)-h)>11)continue;
+    if(sea(u,v)||q<.34||l<58||l>175||Math.max(r,g,b)-Math.min(r,g,b)>46||g>r*1.05||!clear(u,v,170))continue;const h=F.h(u,v);if((h<1.5&&h>-1)||Math.abs(F.h(u+.012,v)-h)+Math.abs(F.h(u,v+.012)-h)>11)continue;
     urb++;const tall=hsh(i>>2,j>>2)>.76,w=(6+q*8)/s,d=(6+hsh(i,3)*7)/s,a=hsh(x,y)*1.4,C=Math.cos(a),D=Math.sin(a),pt=(m,n)=>[u+m*w*C-n*d*D,v+m*w*D+n*d*C];L.push({r:[[...pt(-1,-1),...pt(1,-1),...pt(1,1),...pt(-1,1)]],h:tall?16+hsh(i,j)*40:4+q*7,mn:0,ar:4*w*d*s*s,cx:u,cy:v,sg:1})}}
   for(const o of L)o.k=o.h*Math.sqrt(o.ar);L.sort((a,b)=>b.k-a.k);
   const P=[],C=[],T=[],I=[],cuts=[];let hi=0,lo=1e9;
@@ -1485,7 +1493,7 @@ async function objs({x,y,vcap,tcap}){
     cuts.push(I.length)}
   // árvores
   const TR=[];const green=new Uint8Array(4096);if(V.gm)green.set(V.gm);else if(V.landcover){const c=cvs(64);c.fillStyle='#fff';for(const f of V.landcover)if(f.p.class==='wood'){c.beginPath();for(const r of f.g){for(let i=0;i<r.length;i+=2)i?c.lineTo(r[i]*64,r[i+1]*64):c.moveTo(r[0]*64,r[1]*64);c.closePath()}c.fill('evenodd')}const d=c.getImageData(0,0,64,64).data;for(let i=0;i<4096;i++)green[i]=d[i*4+3]>120}
-  for(let n=0;n<tcap*5&&TR.length/8<tcap;n++){const u=hsh(n,x*3+1),v=hsh(n+77,y*5+2),[r,g,b]=px(u,v),l=(r+g+b)/3,w=green[(v*64|0)*64+(u*64|0)];if(!(g>r*1.03&&g>b*1.02&&l<(w?120:92)))continue;if(!w&&hsh(n,9)>.5)continue;if(sea(u,v)||!clear(u,v,120))continue;const h=F.h(u,v);if(h<1.2||h>W.treeline)continue;
+  for(let n=0;n<tcap*5&&TR.length/8<tcap;n++){const u=hsh(n,x*3+1),v=hsh(n+77,y*5+2),[r,g,b]=px(u,v),l=(r+g+b)/3,w=green[(v*64|0)*64+(u*64|0)];if(!(g>r*1.03&&g>b*1.02&&l<(w?120:92)))continue;if(!w&&hsh(n,9)>.5)continue;if(sea(u,v)||!clear(u,v,120))continue;const h=F.h(u,v);if((h<1.2&&h>-1)||h>W.treeline)continue;
     const q=hsh(n,31);TR.push(u*s,h-.8,v*s,5.5+q*6.5,5.5+q*7,grade(r)*1.05,grade(g)*1.08,grade(b)*.95)}
   // iluminação das ruas
   const LT=[];const step={motorway:34,trunk:36,primary:38,secondary:42,tertiary:52,minor:70};let acc=0;
@@ -1505,7 +1513,7 @@ async function names({x,y}){if(W.pack&&W.offline)return{d:{nm:[]},x:[]};const V=
   for(const f of V.mountain_peak||[])if(f.p.name)nm.push([f.p.name,f.g[0][0]*s+x0,f.g[0][1]*s+z0,'p',f.p.ele||0]);
   return{d:{nm:nm.filter(n=>n[0])},x:[]}}
 onmessage=async({data:m})=>{if(m.t==='file'){const w=wait.get(m.f);wait.delete(m.f);if(w)m.b?w[0](m.b):w[1](Error('sem '+m.f));return}
-  if(m.t==='world'){if(!W||W.gen!==m.gen){AC.abort();AC=new AbortController()}W=m;dems.clear();sats.clear();vecs.clear();miss.clear();return}
+  if(m.t==='world'){if(!W||W.gen!==m.gen){AC.abort();AC=new AbortController()}W=m;dems.clear();sats.clear();old.clear();vecs.clear();miss.clear();mFail=0;return}
   const g=W.gen,t0=performance.now();try{const r=await(m.t==='tile'?tile(m):m.t==='objs'?objs(m):names(m));postMessage({id:m.id,g,ok:1,ms:performance.now()-t0,...r.d},r.x)}catch(e){postMessage({id:m.id,g,ok:0,absent:!!e.absent,http:e.http||0,e:String(e&&e.stack||e).slice(0,200)})}};
 
 </script>
@@ -2568,7 +2576,7 @@ function drawVM(){const g=vm.g,W=1320,H=840;g.clearRect(0,0,W,H);g.fillStyle='#0
   if(vmTab==='lu'){const C=CATO();if(C.length){const w=(W-60-(C.length-1)*10)/C.length;C.forEach(([i,t],n)=>bt(30+n*(w+10),y0,w,54,{t,f:27,on:cat===i,fn:()=>{cat=i;vmPg=0;drawVM()}}))}const L=destList(cat),pp=10,n=Math.ceil(L.length/pp);vmPg=clamp(vmPg,0,Math.max(0,n-1));grid(L.slice(vmPg*pp,vmPg*pp+pp).map(d=>({t:d[2],s:d[3],on:d[1]===sel,img:placeImg(d),fn:()=>{if(world.fake)return;if(fly){vmOpen=false;fade(1,.25,()=>{fade(0,.6);pick(d[1]).then(()=>{spawn();paused=false})})}else{fresh();pick(d[1]);drawVM()}}})),5,fly?270:226,y0+(C.length?68:0));if(n>1){const y=y0+68+(fly?568:480);bt(W/2-190,y,120,50,{t:'Anterior',f:25,fn:()=>{vmPg=Math.max(0,vmPg-1);drawVM()}});bt(W/2+70,y,120,50,{t:'Próxima',f:25,fn:()=>{vmPg=Math.min(n-1,vmPg+1);drawVM()}});g.fillStyle='#fff';g.textAlign='center';g.font='600 27px '+FNT;g.fillText(`${vmPg+1} de ${n}`,W/2,y+34)}}
   if(vmTab==='mi'){const st_=(k,l)=>()=>{$('mo').value=k;if(l!=null){lesson=l;$('le').value=l}if(fly){vmOpen=false;fade(1,.25,()=>{spawn();paused=loadingW;fade(0,.4)})}else{fresh();if(cur?.home)spawnPose();drawCards();drawVM()}};grid(MODES.filter(m=>m[0]!=='escola').map(([k,t,s])=>({t,s,on:$('mo').value===k,fn:st_(k)})),3,112);g.fillStyle='#a9b8c2';g.font='500 27px '+FNT;g.textAlign='left';g.fillText('Escola de voo',32,408);const dn=store.get('les',{});grid(LESSONS.map((l,i)=>({t:`${i+1}. ${l.t}`,s:dn[i]?'Concluída':`${l.s.length} passos`,f:28,on:$('mo').value==='escola'&&lesson===i,fn:st_('escola',i)})),3,100,428)}
   if(vmTab==='aj'){const sl=(id,t)=>({t,s:$(id).selectedOptions[0].textContent,fn:()=>{const e=$(id);do e.selectedIndex=(e.selectedIndex+1)%e.options.length;while(e.selectedOptions[0].disabled);e.dispatchEvent(new Event('change'));drawVM()}}),tg=(k,t)=>({t,s:opt[k]?'Ligado':'Desligado',on:opt[k],fn:()=>{opt[k]=!opt[k];savePrefs();drawVM()}});grid([sl('tod','Hora'),sl('wx','Clima'),sl('st','Começar'),sl('as','Pilotagem'),sl('ql','Qualidade'),sl('d3','Cidades em 3D'),tg('vig','Menos enjoo'),{t:'Segurar o manche',s:opt.lock?'Um aperto prende, outro solta':'Só enquanto aperta',on:opt.lock,fn:()=>{opt.lock=!opt.lock;savePrefs();drawVM()}},{t:'Manche',s:opt.sens<1?'Suave':opt.sens>1?'Rápido':'Normal',fn:()=>{opt.sens=opt.sens<1?1:opt.sens>1?.65:1.5;savePrefs();drawVM()}},tg('labels','Nomes dos lugares'),tg('voice','Vozes'),{t:'Ver o guia de novo',s:'No próximo voo',fn:()=>{store.set('guia',0);toast('O guia aparece no próximo voo',2)}},...(!fly?[{t:'Centralizar visão',s:'Olhe para a frente',fn:()=>{recen.t=.01}},{t:'Sair do VR',s:'Fecha a visão no óculos',fn:()=>renderer.xr.getSession()?.end()}]:[])],4,104);
-    g.fillStyle='#8fa1ac';g.font='500 21px '+FNT;g.textAlign='left';['Mapas: EOxCloudless by EOX (Copernicus Sentinel 2024) · © OpenStreetMap, OpenMapTiles, OpenFreeMap · Mapzen · OurAirports · Open-Meteo',[...world.src].map(i=>PROV.find(p=>p.id===i)?.a).concat(K3.def?.a||[]).filter(Boolean).join(' · '),'Aviões: c172p do FlightGear (GPL v2) e tailfin de Felix Yang (MIT)'].filter(Boolean).forEach((l,i)=>g.fillText(l,32,(fly?770:660)+i*28,W-64))}
+    g.fillStyle='#8fa1ac';g.font='500 21px '+FNT;g.textAlign='left';['Mapas: EOxCloudless by EOX (Copernicus Sentinel 2024) · © OpenStreetMap, OpenMapTiles, OpenFreeMap · Mapterhorn · Mapzen · OurAirports · Open-Meteo',[...world.src].map(i=>PROV.find(p=>p.id===i)?.a).concat(K3.def?.a||[]).filter(Boolean).join(' · '),'Aviões: c172p do FlightGear (GPL v2) e tailfin de Felix Yang (MIT)'].filter(Boolean).forEach((l,i)=>g.fillText(l,32,(fly?770:660)+i*28,W-64))}
   if(!fly){const d=destOf(sel);g.fillStyle='#fff';g.textAlign='left';g.font='600 36px '+FNT;g.fillText(P.n,34,772,560);g.fillStyle='#a9b8c2';g.font='500 27px '+FNT;g.fillText($('sm').textContent+(loadingW?' · carregando':''),34,806,700);bt(W-430,736,400,80,{t:loadingW?'Carregando…':'Voar',pri:1,f:44,fn:()=>{if(!loadingW)takeoff()}})}
   vm.t.needsUpdate=true}
 /* ================= Cidades em 3D =================
@@ -2576,7 +2584,7 @@ function drawVM(){const g=vm.g,W=1320,H=840;g.clearRect(0,0,W,H);g.fillStyle='#0
    Leitor: 3DTilesRendererJS (NASA-AMMOS, Apache 2.0). n = diferença entre a altura do satélite e o nível do mar no lugar. */
 const PLT='https://assets.cms.plateau.reearth.io/assets/',PLU=(L)=>L.map(u=>PLT+u+'/tileset.json');
 const C3D={
- EFHK:{t:'m',c:[60.1710,24.9500],n:16.2,k:14,a:'Cidade de Helsinque (CC BY 4.0)',u:['https://kartta.hel.fi/3d/mesh/Helsinki_2024/tileset.json']},
+ EFHK:{t:'m',c:[60.1710,24.9500],n:4,k:14,a:'Cidade de Helsinque (CC BY 4.0)',u:['https://kartta.hel.fi/3d/mesh/Helsinki_2024/tileset.json']},
  LFST:{t:'m',c:[48.5818,7.7508],n:48.6,k:12,a:'Eurométropole de Strasbourg',u:['https://s3.eu-west-2.wasabisys.com/ems-sgct-photomaillage/ODACIT/EMS_PM2022/tileset.json']},
  LFLC:{t:'m',c:[45.7772,3.0870],n:0,k:16,a:'CRAIG e Clermont Auvergne Métropole',u:['https://3d.craig.fr/datasets/Clermont/3dtiles/tileset.json']},
  LFMH:{t:'m',c:[45.4347,4.3903],n:0,k:16,a:'CRAIG e Saint-Étienne Métropole',u:['https://3d.craig.fr/datasets/St-Etienne/3dtiles/tileset.json']},
@@ -2852,7 +2860,7 @@ async function load(id){
   const la=(r.la+r.la2)/2,lo=(r.lo+r.lo2)/2;[world.mx0,world.my0]=merc(la,lo);world.S=40075016.686*Math.cos(la*PI/180);
   if(!world.checked){const n=1024,base=new URL('rio/',location.href).href;world.offline=world.fake=false;
     const pk=fetch(base+'b.json').then(r=>r.ok&&r.json()).then(j=>j&&j['6226_9264']?base:null).catch(()=>null);
-    try{await Promise.all([testImg(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/10/${world.my0*n|0}/${world.mx0*n|0}.jpg`),testImg(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/${world.mx0*512|0}/${world.my0*512|0}.png`)])}catch{world.offline=true}
+    try{await Promise.all([testImg(`https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/10/${world.my0*n|0}/${world.mx0*n|0}.jpg`),Promise.any([testImg(`https://tiles.mapterhorn.com/7/${world.mx0*128|0}/${world.my0*128|0}.webp`),testImg(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/${world.mx0*512|0}/${world.my0*512|0}.png`)])])}catch{world.offline=true}
     world.pack=await pk;world.fake=world.offline&&!world.pack;
     if(!world.offline)try{world.ofm=(await(await fetch('https://tiles.openfreemap.org/planet',{signal:AbortSignal.timeout(8000)})).json()).tiles[0]}catch{}
     world.checked=true;if(my!==loadId)return;
