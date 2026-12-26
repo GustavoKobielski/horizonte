@@ -94,8 +94,8 @@ h1{font:600 26px/1 var(--cond);margin:0}
 function say(t,b){if(t!==tx){tx=t;e('ldt').textContent=t}e('ldr').hidden=!b}
 var iv=setInterval(function(){if(!on)return;var s=(Date.now()-t0)/1000;g+=(cap-g)*.035;p=Math.max(p,g);e('ldb').style.transform='scaleX('+p.toFixed(3)+')';if(cap<.6){if(s>45)say('A internet está muito fraca aqui. Continua baixando. Se der, use o Wi-Fi.',1);else if(s>10)say('Internet lenta. Continua baixando…')}},250);
 window.LD={go:function(v,t){cap=v;if(t)say(t)},end:function(){if(!on)return;on=0;clearInterval(iv);e('ldb').style.transform='scaleX(1)';var x=e('ld');x.className='off';setTimeout(function(){x.hidden=true},600)},bad:function(t){if(!on)return;on=0;clearInterval(iv);say(t,1)}};
-e('ldr').onclick=function(){location.reload()};
-addEventListener('error',function(v){if(!on)return;if(v.target&&v.target.tagName==='SCRIPT')LD.bad('Não deu para baixar o jogo. Confira a internet e tente de novo.');else if(v.message)LD.bad('O jogo parou ao abrir. Tente de novo. ('+String(v.message).slice(0,90)+')')},true)})();
+var zr=0;e('ldr').onclick=function(){if(zr)try{Object.keys(localStorage).forEach(function(k){if(/^hz_(pref|dest|seat|guia)$/.test(k))localStorage.removeItem(k)})}catch(x){}location.reload()};
+addEventListener('error',function(v){if(!on)return;if(v.target&&v.target.tagName==='SCRIPT')LD.bad('Não deu para baixar o jogo. Confira a internet e tente de novo.');else if(v.message){zr=1;LD.bad('O jogo parou ao abrir. Tente de novo. ('+String(v.message).slice(0,90)+')')}},true)})();
 </script>
 <canvas id="c" aria-label="Vista 3D do avião"></canvas>
 <div id="menu">
@@ -1536,7 +1536,7 @@ window.LD?.go(.9,'Abrindo o hangar…');
 const $=i=>document.getElementById(i),V3=T.Vector3,clamp=T.MathUtils.clamp,lerp=T.MathUtils.lerp,PI=Math.PI;
 const sstep=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)},wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const KT=1.94384,FT=3.28084,NM=1852;
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('hz_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('hz_'+k,JSON.stringify(v))}catch{}}};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('hz_'+k));if(v==null)return d;if(d!=null&&typeof d==='object')return typeof v==='object'&&!Array.isArray(v)?{...d,...v}:d;return d==null||typeof v===typeof d?v:d}catch{return d}},set(k,v){try{localStorage.setItem('hz_'+k,JSON.stringify(v))}catch{}}};
 
 /* ================= Aeroportos, lugares e aviões ================= */
 const merc=(la,lo)=>[(lo+180)/360,.5-Math.log(Math.tan(PI/4+la*PI/360))/(2*PI)];
@@ -2937,7 +2937,7 @@ for(const[k,p]of Object.entries(PLANES))$('pl').add(new Option(p.n,k));for(const
 for(const a of AP.values()){const o=document.createElement('option');o.value=`${a.city||a.name} (${a.id})`;o.label=a.name+', '+a.cc;$('aps').append(o)}
 $('find').addEventListener('change',e=>{const v=e.target.value.trim();if(!v)return;const c=v.match(/\((\w{3,4})\)$/)?.[1]||v.toUpperCase(),n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const a=AP.get(c)||[...AP.values()].find(a=>n(a.city+' '+a.name).includes(n(v)));if(a){fresh();pick(a.id)}else note('Não encontrei. Tente o nome da cidade ou o código, como SBGR.',1)});
 const PREF=['pl','tod','wx','st','as','ql','d3','voz','vol'];function savePrefs(){const o={};for(const k of PREF)o[k]=$(k).value;store.set('pref',{...o,v4:1,vig:opt.vig,labels:opt.labels,lock:opt.lock,sens:opt.sens})}
-{const o=store.get('pref',{});for(const k of PREF)if(o[k]&&[...$(k).options].some(q=>q.value===o[k]))$(k).value=o[k];else if(k==='ql')$(k).value=mobile||QUEST?'media':'alta';for(const k of['vig','labels','lock','sens'])if(k in o)opt[k]=o[k];if(PLANES[$('pl').value]?.hid||!$('pl').value||!o.v4)$('pl').value='cessna';opt.voice=$('voz').value==='1';opt.vol=+$('vol').value}
+{const o=store.get('pref',{});for(const k of PREF){const e=$(k),v=o[k];let ok=false;if(v!=null&&v!=='')if(e.options)ok=Array.from(e.options).some(q=>q.value===String(v));else ok=isFinite(+v)&&+v>=+(e.min||0)&&+v<=+(e.max||1);if(ok)e.value=v;else if(k==='ql')e.value=mobile||QUEST?'media':'alta'}for(const k of['vig','labels','lock','sens'])if(k in o&&typeof o[k]===typeof opt[k])opt[k]=o[k];if(PLANES[$('pl').value]?.hid||!$('pl').value||!o.v4)$('pl').value='cessna';opt.voice=$('voz').value==='1';opt.vol=+$('vol').value}
 const setQ=()=>{Q=QUAL[$('ql').value];U.uHQ.value=$('ql').value==='alta'?1:0;treeM.uniforms.uTR.value={leve:1700,media:2700,alta:4600}[$('ql').value];const hi=$('ql').value==='alta'&&!mobile;renderer.shadowMap.enabled=hi;renderer.shadowMap.type=T.PCFSoftShadowMap;sunL.castShadow=hi;renderer.xr.setFramebufferScaleFactor(Q.fb);fit();for(const k in PM)PM[k].needsUpdate=true};
 $('pl').onchange=()=>{setPlane($('pl').value);if(HG.on){hgFit();HG.t=0;HG.yaw=2.5}fresh();if(cur?.home)spawnPose();savePrefs();drawCards()};$('d3').onchange=()=>{savePrefs();if(cur?.home&&!loadingW)c3Start()};$('voz').onchange=()=>{opt.voice=$('voz').value==='1';if(!opt.voice)hush();savePrefs()};$('vol').onchange=$('vol').oninput=()=>{opt.vol=+$('vol').value;savePrefs()};$('tod').onchange=()=>{setTime();savePrefs()};$('wx').onchange=()=>{setWx().then(()=>{if(!loadingW)ready0()});savePrefs()};$('st').onchange=()=>{fresh();if(cur?.home)spawnPose();savePrefs()};
 $('as').onchange=()=>{opt.assist=$('as').value==='1';savePrefs()};$('ql').onchange=()=>{const r=Q.vc;setQ();if(r!==Q.vc){for(const o of objs.values())dropObj(o);objs.clear();objQ=0}savePrefs()};$('mo').onchange=()=>{fresh();if(cur?.home)spawnPose()};$('le').onchange=()=>{lesson=+$('le').value;fresh();if(cur?.home)spawnPose()};
