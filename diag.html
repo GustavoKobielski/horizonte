@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Diagnóstico</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
-<pre id="o">começando…</pre><script type="module">
+<pre id="o">começando…</pre><pre id="e"></pre><script>const E=m=>document.getElementById("e").textContent+=m+"\n";addEventListener("error",e=>E("erro "+(e.message||e.target?.src||"")+" "+(e.lineno||"")),true);addEventListener("unhandledrejection",e=>E("rejeitado "+(e.reason?.stack||e.reason)));</script><script type="module">
 import * as T from 'three';import * as Lb from './libs/tiles.js';
 const P=new URLSearchParams(location.search),et=+(P.get('et')||27),capT=+(P.get('cap')||512),nU=+(P.get('n')||7),secs=+(P.get('s')||60),mj=+(P.get('mj')||1),mb=+(P.get('mb')||300);
 const src=await(await fetch('./index.html')).text();const L=src.match(/RJTT:\{t:'b'.*?u:PLU\(\[(.*?)\]\)/s)[1].match(/'([^']+)'/g).map(s=>'https://assets.cms.plateau.reearth.io/assets/'+s.slice(1,-1)+'/tileset.json').slice(0,nU);
