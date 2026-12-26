@@ -101,7 +101,7 @@ input[type=range]{accent-color:var(--ac)}#wbt{margin-top:10px!important}#wbn{ali
 </style>
 </head>
 <body>
-<div id="ld" role="status"><b>Horizonte</b><i><u id="ldb"></u></i><p id="ldt">Baixando o jogo…</p><button id="ldr" hidden>Tentar de novo</button><small>Versão 26/12 · 5</small></div>
+<div id="ld" role="status"><b>Horizonte</b><i><u id="ldb"></u></i><p id="ldt">Baixando o jogo…</p><button id="ldr" hidden>Tentar de novo</button><small>Versão 26/12 · 6</small></div>
 <script>
 (function(){var d=document,e=function(i){return d.getElementById(i)},t0=Date.now(),p=0,g=.05,cap=.5,on=1,tx='';
 function say(t,b){if(t!==tx){tx=t;e('ldt').textContent=t}e('ldr').hidden=!b}
@@ -158,7 +158,7 @@ addEventListener('error',function(v){if(!on)return;if(v.target&&v.target.tagName
   <h3>No computador</h3><dl><dt>Setas ou WASD</dt><dd>manche</dd><dt>Shift e Ctrl</dt><dd>mais e menos potência</dd><dt>Q e E</dt><dd>leme</dd><dt>Espaço</dt><dd>freio</dd><dt>F, G, C, P</dt><dd>flap, trem, câmera, piloto automático</dd><dt>M, T, X, I</dt><dd>mapa, torre, tempo mais rápido, partida</dd><dt>Y</dt><dd>falar com a torre</dd><dt>N e J</dt><dd>decolar ou pousar sozinho, mostrar o caminho do pouso</dd></dl>
   <h3>Seu diário</h3><p id="log"></p>
   <h3>Créditos</h3>
-  <p>Versão 26/12 · 5</p>
+  <p>Versão 26/12 · 6</p>
   <p id="credit">Imagens: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), uso não comercial. Fotos aéreas: Prefeitura do Rio/IPP (CC BY 4.0), Prefeitura de São Paulo/GeoSampa (CC BY-SA 4.0), USGS, swisstopo, basemap.at, IGN-F, PNOA scne.es, GSI Japão, Estado de NSW, <a href="https://versatiles.org/sources/">VersaTiles</a>. Cidades em 3D: Cidade de Helsinque (CC BY 4.0), Eurométropole de Strasbourg, <a href="https://www.craig.fr">CRAIG</a>, Município de Utrecht, Klimadatastyrelsen, Geofox, <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> (MLIT, CC BY 4.0) e swisstopo, com o leitor <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS">3DTilesRendererJS</a> (Apache 2.0). Prédios e nomes: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>. Relevo: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> e <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>. Pistas: <a href="https://ourairports.com">OurAirports</a>. Cirrus, A350, C-17, An-225 e luvas: <a href="https://github.com/felixpy/tailfin">tailfin</a>, de Felix Yang (MIT). Cessna 172: <a href="https://github.com/c172p-team/c172p">projeto c172p do FlightGear</a> (GNU GPL v2). F/A-18, Spitfire, Pitts, ASK 21, asa-delta, 737, 747 e Concorde: aviões do <a href="https://www.flightgear.org">FlightGear</a> (GNU GPL v2), de Fabrice Kauffmann, Detlef Faber, Stuart Buchanan e Dave Perry, Patrice Poly e D-ECHO, Michael Selig, equipe 737NG, Gijs de Rooy e equipe, e equipe do Concorde, com pinturas próprias. Lugares famosos em 3D: Cristo Redentor de Parlin Sitorus (CC BY 4.0, adaptado), <a href="https://github.com/alexwohlbruck/landmarks">Landmarks</a> de Alex Wohlbruck (CC0), <a href="https://github.com/kayquer/brazil-landmarks-low-poly-3d-models">Brazil Landmarks</a> de Kayque Rotondo (CC0) e <a href="https://github.com/benjamintd/open-landmarks">Open Landmarks</a> (CC BY 4.0, adaptado), com posições © OpenStreetMap (ODbL). Mãos: WebXR Input Profiles, Amazon (MIT). Voar junto: <a href="https://peerjs.com">PeerJS</a> (MIT). Clima: <a href="https://open-meteo.com/">Open-Meteo.com</a>. As pinturas são inventadas; o jogo não tem ligação com os fabricantes.</p></div>
 <div id="junto" class="ov" hidden><div class="oh"><h2>Voar junto</h2><button class="ic" data-x aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p id="jst" role="status"></p>
@@ -1566,7 +1566,7 @@ const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('hz_'+k));if(v
 const merc=(la,lo)=>[(lo+180)/360,.5-Math.log(Math.tan(PI/4+la*PI/360))/(2*PI)];
 const AP=new Map();
 for(const l of $('apdata').textContent.trim().split('\n')){const[id,name,city,cc,r]=l.split('|');
-  AP.set(id,{id,name,city:city.replace(/\s*\([^)]*\)/g,'').trim(),fc:city,cc,rw:r.split(';').map(s=>{const a=s.split(',');return{la:+a[0],lo:+a[1],e:+a[2],la2:+a[3],lo2:+a[4],e2:+a[5],w:+a[6],n:a[7],n2:a[8]}})})}
+  AP.set(id,{id,name,city:city.replace(/\s*\([^)]*\)/g,'').trim().replace(/ (De|Do|Da|Dos|Das|E) /g,q=>q.toLowerCase()),fc:city,cc,rw:r.split(';').map(s=>{const a=s.split(',');return{la:+a[0],lo:+a[1],e:+a[2],la2:+a[3],lo2:+a[4],e2:+a[5],w:+a[6],n:a[7],n2:a[8]}})})}
 // [categoria, código, nome, detalhe, cabeceira de saída, pontos de interesse]
 const CATS=['Brasil','Montanhas','Cidades','Ilhas','Cidades em 3D'];
 const DEST=[
@@ -2808,11 +2808,13 @@ function auLand(want){ // pousar sozinho
   ap.on=sw.ap=true;ap.nav=false;const nm=b.r.ap.city||b.r.ap.name||'a pista';toast(`Pousando sozinho em ${nm}`,3);say(`Vou pousar em ${nm}, pista ${spell(b.s>0?b.r.n:b.r.n2)}. É só olhar.`);buzz(.4,60);syncBtns();return 1}
 function auAround(){if(++AU.ng>2){setAP(false);say('Não consegui alinhar. O avião é seu.');return}AU.ph='app';AU.it=0;st.flap=.5;toast('Arremetendo. Vou tentar de novo',2.5);say('Arremetendo para tentar de novo.')}
 /* fora da física: fases, rumo, altura, flap e trem */
-function auTick(dt){if(AU.want&&mode==='fly'&&!paused&&!cine&&!st.crash){AU.want=0;if(mission)mission.auto=1;if(st.gnd)auTake();else{setAP(true);ap.nav=true;ap.alt=Math.max(cur.home.e+(P.jet?900:450),ap.floor)}}
+function auTick(dt){if(AU.want&&mode==='fly'&&!paused&&!cine&&!st.crash&&(st.gnd||st.air>1)){ // no primeiro instante as rodas ainda estão encostando
+    AU.want=0;if(mission)mission.auto=1;if(st.gnd)auTake();else{setAP(true);ap.nav=true;ap.alt=Math.max(cur.home.e+(P.jet?900:450),ap.floor)}}
   if(!ap.on||st.crash){if(AU.ph)auOff();return}if(!AU.ph)return;auGeo();const vs=P.vs,V=Math.max(st.v.length(),20),R=V*V/4.2;
   if(AU.ph==='to'){if(!st.gnd&&st.agl>45*vs){st.flap=0;if(P.ret)sw.gear=false;auOff();if(mission?.wps&&mission.nav)ap.nav=true;else say('Pronto. Já estamos subindo.');syncBtns()}return}
   if(AU.ph==='app'){const k=Math.abs(AU.cr),he=wrapA(crs()-Math.atan2(st.v.x,-st.v.z)),D=AU.D,pat=AU.e+Math.max(180*Math.max(1,vs*.8),(D+AU.aim)*AU.gs);AU.sp=(AU.al<D*3?41:P.vc>90?70:48)*vs;AU.sp=Math.min(AU.sp,P.vc);
-    const cone=AU.al>D*.6&&k<(AU.al-D*.4)*.75+80*vs;const hi_=Math.max(0,st.p.y-AU.e-P.b*0),Dx=Math.min(D*3,Math.max(D*1.35+R,hi_/.085));
+    const cone=AU.al>D*.6&&k<(AU.al-D*.4)*.75+80*vs&&AU.h<AU.al*AU.gs*1.45+90*vs&&(st.ias<60*vs||AU.al>D*1.7); // alto ou rápido demais: dá mais uma volta antes da final
+    const hi_=Math.max(0,st.p.y-AU.e-P.b*0),Dx=Math.min(D*3,Math.max(D*1.35+R,hi_/.085));
     if(cone){ap.alt=pat;AU.side=0;ap.hdg=crs()+clamp(AU.cr*.0011/Math.sqrt(vs),-.9,.9);if(k<170*vs&&Math.abs(he)<.4&&AU.al<Math.max(D*1.2,(st.p.y-AU.e)/AU.gs*.9)&&!ap.tight&&Math.abs(ap.av)<.01){AU.ph='fin';AU.it=0;if(AU.ng<1)say('Na final.')}}
     else{if(!AU.side){AU.side=AU.cr>0?-1:1;AU.y0=st.p.y;AU.dx=Dx}const W=Math.max(900,2.3*R),tx=AU.x-AU.ux*AU.dx-AU.uz*W*AU.side,tz=AU.z-AU.uz*AU.dx+AU.ux*W*AU.side,dq_=Math.hypot(tx-st.p.x,tz-st.p.z);ap.hdg=Math.atan2(tx-st.p.x,-(tz-st.p.z));ap.alt=dq_<Math.max(3*R,AU.D)?Math.max(pat,AU.e+(AU.dx+AU.aim)*AU.gs*.9):Math.max(pat,Math.min(AU.y0,AU.e+1500));if(dq_<R*.8){AU.side=-AU.side;AU.dx=Math.min(D*3,AU.dx*1.15)}}
     if(AU.al<D*3&&st.ias<62*vs&&st.flap<.5){st.flap=.5;servo()}return}
@@ -3356,7 +3358,7 @@ $('micb').onclick=async()=>{if(await micAsk())note('Microfone liberado.',1);micU
 const JU={on:0,host:0,me:0,code:'',peer:null,hc:null,C:new Map(),R:new Map(),nm:String(store.get('nome','')||'').slice(0,14),st:'',t:0,h:0,mic:null,dg:'',id:''},juG=new T.Group();scene.add(juG);
 const juNm=()=>JU.nm||(JU.me?`Piloto ${JU.me+1}`:'Piloto 1'),juMsg=t=>{JU.st=t;juUi();if(t&&mode==='fly')toast(t,2.6)};
 let juL_=null;const juLib=()=>juL_||(juL_=new Promise((ok,no)=>{if(window.Peer)return ok();const s=document.createElement('script');s.src='libs/peerjs.min.js';s.onload=()=>window.Peer?ok():no(Error('biblioteca'));s.onerror=()=>{juL_=null;s.remove();no(Error('biblioteca'))};document.head.append(s)}));
-const juOp=()=>{const q=new URLSearchParams(location.search).get('ps');return/^\d+$/.test(q||'')?{host:'localhost',port:+q,path:'/',secure:false,debug:0,config:{iceServers:[]}}:{debug:0}};
+const juOp=()=>{const q=new URLSearchParams(location.search).get('ps');return/^\d+$/.test(q||'')?{host:'localhost',port:+q,path:'/',secure:false,debug:0,config:{iceServers:[]}}:{debug:0,config:{iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478'],username:'peerjs',credential:'peerjsp'}],sdpSemantics:'unified-plan'}}};
 const juSend=(c,m)=>{try{if(c?.open)c.send(m)}catch{}},juAll=(m,ex)=>{if(JU.host)for(const[i,c]of JU.C)i!==ex&&juSend(c,m);else juSend(JU.hc,m)};
 async function juHost(n=0){if(JU.on||JU.w)return;JU.w=1;juMsg('Abrindo a sala…');try{await juLib();const code=String(10000+Math.floor(Math.random()*89999)),p=JU.peer=new Peer('hzvoo-'+code,juOp());
   p.on('open',id=>{JU.w=0;Object.assign(JU,{on:1,host:1,me:0,code,id});juMsg('Sala aberta. Passe o código para a outra pessoa')});p.on('connection',c=>{c.on('open',()=>{let i=1;while(JU.C.has(i))i++;if(i>5){juSend(c,{t:'x',m:'A sala está cheia'});return setTimeout(()=>c.close(),400)}c.i=i;JU.C.set(i,c);const nm=String(c.metadata?.n||'').slice(0,14)||`Piloto ${i+1}`;
