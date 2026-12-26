@@ -22,7 +22,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;touch-actio
 [hidden]{display:none!important}
 #fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;z-index:9}
 #ld{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(#0b1319,#16303f 62%,#d9683f 100%);transition:opacity .5s}
-#ld.off{opacity:0;pointer-events:none}#ld b{font:600 44px/1 var(--cond);letter-spacing:.01em}#ld p{margin:0;min-height:2.8em;max-width:30ch;color:#e3ebf0}#ld i{display:block;width:min(260px,70vw);height:6px;border-radius:3px;background:#ffffff33;overflow:hidden}#ld u{display:block;height:100%;width:100%;background:#fff;transform:scaleX(.04);transform-origin:0 0;transition:transform .5s linear}#ld button{min-height:48px;padding:0 24px;border-radius:10px;background:#fff;color:#0b1319;font-weight:600}
+#ld.off{opacity:0;pointer-events:none}#ld small{position:absolute;left:0;right:0;bottom:calc(18px + var(--sb));color:#ffffffb8;font-size:13px}#ld b{font:600 44px/1 var(--cond);letter-spacing:.01em}#ld p{margin:0;min-height:2.8em;max-width:30ch;color:#e3ebf0}#ld i{display:block;width:min(260px,70vw);height:6px;border-radius:3px;background:#ffffff33;overflow:hidden}#ld u{display:block;height:100%;width:100%;background:#fff;transform:scaleX(.04);transform-origin:0 0;transition:transform .5s linear}#ld button{min-height:48px;padding:0 24px;border-radius:10px;background:#fff;color:#0b1319;font-weight:600}
 /* hangar */
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;pointer-events:none}
 #menu>*{pointer-events:auto}
@@ -88,7 +88,7 @@ h1{font:600 26px/1 var(--cond);margin:0}
 </style>
 </head>
 <body>
-<div id="ld" role="status"><b>Horizonte</b><i><u id="ldb"></u></i><p id="ldt">Baixando o jogo…</p><button id="ldr" hidden>Tentar de novo</button></div>
+<div id="ld" role="status"><b>Horizonte</b><i><u id="ldb"></u></i><p id="ldt">Baixando o jogo…</p><button id="ldr" hidden>Tentar de novo</button><small>Versão 25/12 · 2</small></div>
 <script>
 (function(){var d=document,e=function(i){return d.getElementById(i)},t0=Date.now(),p=0,g=.05,cap=.5,on=1,tx='';
 function say(t,b){if(t!==tx){tx=t;e('ldt').textContent=t}e('ldr').hidden=!b}
@@ -141,6 +141,7 @@ addEventListener('error',function(v){if(!on)return;if(v.target&&v.target.tagName
   <h3>No computador</h3><dl><dt>Setas ou WASD</dt><dd>manche</dd><dt>Shift e Ctrl</dt><dd>mais e menos potência</dd><dt>Q e E</dt><dd>leme</dd><dt>Espaço</dt><dd>freio</dd><dt>F, G, C, P</dt><dd>flap, trem, câmera, piloto automático</dd><dt>M, T, X, I</dt><dd>mapa, torre, tempo mais rápido, partida</dd><dt>N e J</dt><dd>decolar ou pousar sozinho, mostrar o caminho do pouso</dd></dl>
   <h3>Seu diário</h3><p id="log"></p>
   <h3>Créditos</h3>
+  <p>Versão 25/12 · 2</p>
   <p id="credit">Imagens: <a href="https://cloudless.eox.at">EOxCloudless</a> by <a href="https://eox.at">EOX IT Services GmbH</a> (contains modified Copernicus Sentinel data 2024), uso não comercial. Fotos aéreas: Prefeitura do Rio/IPP (CC BY 4.0), Prefeitura de São Paulo/GeoSampa (CC BY-SA 4.0), USGS, swisstopo, basemap.at, IGN-F, PNOA scne.es, GSI Japão, Estado de NSW, <a href="https://versatiles.org/sources/">VersaTiles</a>. Cidades em 3D: Cidade de Helsinque (CC BY 4.0), Eurométropole de Strasbourg, <a href="https://www.craig.fr">CRAIG</a>, Município de Utrecht, Klimadatastyrelsen, Geofox, <a href="https://www.mlit.go.jp/plateau/">Project PLATEAU</a> (MLIT, CC BY 4.0) e swisstopo, com o leitor <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS">3DTilesRendererJS</a> (Apache 2.0). Prédios e nomes: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>. Relevo: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> e <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen</a>. Pistas: <a href="https://ourairports.com">OurAirports</a>. Cirrus, A350, C-17, An-225 e luvas: <a href="https://github.com/felixpy/tailfin">tailfin</a>, de Felix Yang (MIT). Cessna 172: <a href="https://github.com/c172p-team/c172p">projeto c172p do FlightGear</a> (GNU GPL v2). Clima: <a href="https://open-meteo.com/">Open-Meteo.com</a>. As pinturas são inventadas; o jogo não tem ligação com os fabricantes.</p></div>
 <div id="fade"></div>
 <script id="apdata" type="text/plain">
