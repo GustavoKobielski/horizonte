@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Diagnóstico</title>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
-<pre id="o">começando…</pre><pre id="e"></pre><script>const E=m=>document.getElementById("e").textContent+=m+"\n";addEventListener("error",e=>E("erro "+(e.message||e.target?.src||"")+" "+(e.lineno||"")),true);addEventListener("unhandledrejection",e=>E("rejeitado "+(e.reason?.stack||e.reason)));</script><script type="module">
+<style>pre{white-space:pre-wrap}</style><pre id="o">começando…</pre><pre id="e"></pre><script>const E=m=>document.getElementById("e").textContent+=m+"\n";addEventListener("error",e=>E("erro "+(e.message||e.target?.src||"")+" "+(e.lineno||"")),true);addEventListener("unhandledrejection",e=>E("rejeitado "+(e.reason?.stack||e.reason)));</script><script type="module">
 import * as T from 'three';import * as Lb from './libs/tiles.js';
 const P=new URLSearchParams(location.search),et=+(P.get('et')||27),capT=+(P.get('cap')||512),nU=+(P.get('n')||7),secs=+(P.get('s')||60),mj=+(P.get('mj')||1),mb=+(P.get('mb')||300);
 const src=await(await fetch('./index.html')).text();const L=src.match(/RJTT:\{t:'b'.*?u:PLU\(\[(.*?)\]\)/s)[1].match(/'([^']+)'/g).map(s=>'https://assets.cms.plateau.reearth.io/assets/'+s.slice(1,-1)+'/tileset.json').slice(0,nU);
@@ -26,7 +26,7 @@ baixado ${(R.by/1048576).toFixed(1)} MB em ${R.f} arquivos | maiores (KB, arq, m
 fotos ${R.img}, ${(R.imgPx*4/1048576).toFixed(0)} MB abertas no total, pico ao mesmo tempo ${(R.peak/1048576).toFixed(0)} MB | larguras ${JSON.stringify(h)} | maior ${R.imgBig[0]}
 fotos por pedaço máx ${Math.max(0,...texs)} média ${(texs.reduce((a,b)=>a+b,0)/Math.max(1,texs.length)).toFixed(1)}
 malhas ${mesh}, vértices ${verts}, triângulos ${Math.round(tri)}
-memória contada ${(Ls[0].lruCache.cachedBytes/1048576).toFixed(0)} MB | fila baixar ${Ls[0].downloadQueue.items.length}/${Ls[0].downloadQueue.currJobs} abrir ${Ls[0].parseQueue.items.length}/${Ls[0].parseQueue.currJobs}
+memória contada ${(Ls[0].lruCache.cachedBytes/1048576).toFixed(0)} MB
 travadas ${R.ltn}, soma ${Math.round(R.lt)} ms, maior ${Math.round(R.ltm)} ms | update máx ${upm.toFixed(0)} ms | js ${performance.memory?(performance.memory.usedJSHeapSize/1048576).toFixed(0):'?'} MB`;
 if(s<secs)setTimeout(f,50);else document.getElementById('o').textContent+='\nFIM'};f();
 </script></html>
