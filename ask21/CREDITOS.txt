@@ -1,0 +1,4 @@
+ASK 21: Patrice Poly e D-ECHO.
+Aviao do FlightGear (https://www.flightgear.org), licenca GNU GPL versao 2. O texto da licenca esta em licencas/c172p-GPL-2.0.txt.
+Fonte: https://github.com/FGMEMBERS
+Mudancas: convertido para um formato leve, pecas unidas, texturas reduzidas e juntadas numa so, sombra de canto calculada, pinturas proprias.
