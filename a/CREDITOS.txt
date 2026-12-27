@@ -1,0 +1,18 @@
+Sons dos avioes do Horizonte
+Todos vem de projetos do FlightGear (https://www.flightgear.org), licenca GNU GPL versao 2 (o C-17 e versao 3).
+O texto da licenca esta em licencas/c172p-GPL-2.0.txt e em https://www.gnu.org/licenses/gpl-3.0.html
+
+F/A-18: gravacoes do F-16 (https://github.com/NikolaiVChr/f16, som de J Maverick 16 e equipe) e do JA37 Viggen (https://github.com/FGMEMBERS/JA37)
+Spitfire: https://github.com/FGMEMBERS/spitfireIX e https://github.com/FGMEMBERS/p51d
+Pitts: https://github.com/FGMEMBERS/CAP10B
+Cirrus: https://github.com/FGMEMBERS/Zlin-50lx e https://github.com/FGMEMBERS/DR400-dauphin
+Cessna: https://github.com/c172p-team/c172p e https://github.com/FGMEMBERS/c150
+Boeing 737: https://github.com/legoboyvdlp/A320-family (motor CFM56) e https://github.com/FGMEMBERS/737-800
+Boeing 747: https://github.com/FGMEMBERS/C-17 (motor RB211), 737-800 e 747-400
+Airbus A350: https://github.com/FGMEMBERS/777, https://github.com/FGMEMBERS/A380 e A320-family
+C-17: https://github.com/FGMEMBERS/C-17 e https://github.com/FGMEMBERS/Tornado
+Antonov An-225: https://github.com/FGMEMBERS/An-225, https://github.com/FGMEMBERS/F-22 e JA37
+Concorde: https://github.com/FGMEMBERS/Concorde, https://github.com/FGMEMBERS/SR71-BlackBird, F-15, JA37 e Tornado
+Planador e asa-delta: https://github.com/FGMEMBERS/ASK21, F-15 e F-22
+Efeitos (estrondo sonico, tiros, missil, explosao, trem, flap): Tornado, F-15, F-22, SU-27, p51d, JA37 e A320-family
+Mudancas: cortados, com emendas sem estalo, volume igualado, parte do estrondo sonico e dos estalos da pos-combustao criada para o jogo.

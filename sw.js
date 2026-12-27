@@ -1,5 +1,5 @@
-/* Horizonte: guarda no aparelho o que já baixou. Versão 27/12 · 1 */
-const H={"a350":"328cc35e","an225":"fa242d8b","asa":"97a034f8","ask21":"f07af709","b737":"1fbcfa7f","b747":"f460fee8","c17":"687ae746","c172":"bc24d394","conc":"d4c8bab8","f18":"a9e2b9e9","hand":"658ad005","img":"603ef63d","l":"1ca705f7","libs":"a8f19042","lm":"1e578034","mao":"1f885636","pitts":"b1489e84","rio":"3710fc87","spit":"b9643989","sr22":"20e76516"},A='hz-app',P='hz-pack',M='hz-mapa',B=new URL('./',self.location.href).href;
+/* Horizonte: guarda no aparelho o que já baixou. Versão 27/12 · 2 */
+const H={"a":"b6d6080d","a350":"328cc35e","an225":"fa242d8b","asa":"97a034f8","ask21":"f07af709","b737":"1fbcfa7f","b747":"f460fee8","c17":"687ae746","c172":"bc24d394","conc":"d4c8bab8","f18":"a9e2b9e9","hand":"658ad005","img":"603ef63d","l":"1ca705f7","libs":"a8f19042","lm":"1e578034","mao":"1f885636","pitts":"b1489e84","rio":"3710fc87","spit":"b9643989","sr22":"20e76516"},A='hz-app',P='hz-pack',M='hz-mapa',B=new URL('./',self.location.href).href;
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const c=await caches.open(P);for(const r of await c.keys()){const u=new URL(r.url),d=u.href.slice(B.length).split('/')[0];if(H[d]!==u.searchParams.get('h'))await c.delete(r)}})()));
 const ver=t=>(t.match(/Versão (\d\d\/\d\d · \d+)/)||[])[1]||'';
